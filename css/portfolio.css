@@ -137,3 +137,12 @@
 
 #portfolio .contributor-badge{display:inline-flex;align-items:center;min-height:36px;max-width:100%;vertical-align:middle}
 #portfolio .contributor-badge img{display:block;width:199px;max-width:100%;height:auto;border:0;border-radius:0}
+
+#portfolio .upstream-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+#portfolio .upstream-list article{border-top:1px solid var(--pf-line);padding-top:13px}
+#portfolio .upstream-list h3{font-size:18px;margin:0}
+#portfolio .upstream-list a,#portfolio .oss-more a{color:var(--pf-accent)}
+#portfolio .upstream-list small{color:var(--pf-muted)}
+#portfolio .upstream-list p,#portfolio .oss-more{font-size:14px;line-height:1.75;margin:7px 0 0}
+#portfolio .oss-more{margin-top:18px}
+@media(max-width:760px){ #portfolio .upstream-list{grid-template-columns:1fr}}

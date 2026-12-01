@@ -718,11 +718,11 @@
     
     
     <entry>
-      <title>关于</title>
+      <title>潘彦茜 · 开源贡献与个人项目</title>
       <link href="/about/index.html"/>
       <url>/about/index.html</url>
       
-        <content type="html"><![CDATA[<p>这里是 <strong>LittlePyx</strong>。</p><p>这个博客主要记录学习、研究和生活里的长期笔记。现在最核心的一块是 <a href="/algorithm/">代码随想录算法刷题笔记</a>：我会按题型和方法整理，不按单题堆题解，方便以后复习和面试前快速回看。</p><h2 id="主要内容">主要内容</h2><ul><li><strong>算法笔记</strong>：数组、链表、哈希表、字符串、栈与队列，以及后续的二叉树、回溯、贪心、动态规划、图论。</li><li><strong>科研学习</strong>：AI Agent 开发、计算成像、深度学习和光学相关的论文、概念与技术实践整理。</li><li><strong>技术实践</strong>：Hexo、GitHub Pages、博客搭建和日常工具记录。</li><li><strong>生活记录</strong>：一些阶段性想法和碎片。</li></ul><h2 id="笔记风格">笔记风格</h2><p>我更希望这里像一个可以反复翻的知识库，而不是只按时间线堆文章。算法笔记会尽量回答三个问题：</p><ol><li>什么时候想到这个方法。</li><li>代码里每个变量承担什么角色。</li><li>复习时最容易错在哪里。</li></ol><h2 id="链接">链接</h2><ul><li>GitHub：<a href="https://github.com/LittlePyx">LittlePyx</a></li><li>算法笔记：<a href="/algorithm/">代码随想录刷题笔记总览</a></li></ul>]]></content>
+        <content type="html"><![CDATA[<p>潘彦茜，电子科技大学光学工程硕士在读，2028 届。参与 PyTorch 与 SIMD 数值库开发，独立开发 Pi Zaya、Pi Research 和 Pi Translator。<a href="#open-source">开源贡献</a>、<a href="#projects">个人项目</a>与<a href="/downloads/yanxi-pan-resume.pdf">公开简历</a>。</p>]]></content>
       
     </entry>
     
