@@ -146,3 +146,57 @@
 #portfolio .upstream-list p,#portfolio .oss-more{font-size:14px;line-height:1.75;margin:7px 0 0}
 #portfolio .oss-more{margin-top:18px}
 @media(max-width:760px){ #portfolio .upstream-list{grid-template-columns:1fr}}
+
+/* About: link individual upstream changes and show each project in use. */
+#portfolio .intro { max-width: 49em; font-size: 1rem; }
+#portfolio .contribution-entry {
+  display: grid;
+  grid-template-columns: minmax(11rem, 28%) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--pf-line);
+}
+#portfolio .contribution-entry:last-child { padding-bottom: 0; }
+#portfolio .contribution-entry h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
+#portfolio .contribution-entry small { display: block; font-size: .875rem; color: var(--pf-muted); }
+#portfolio .contribution-entry ul { margin: 0; padding: 0; list-style: none; }
+#portfolio .contribution-entry li { line-height: 1.7; padding: 0; }
+#portfolio .contribution-entry li + li { margin-top: .55rem; }
+#portfolio .contribution-entry li a {
+  margin-right: .65em;
+  color: var(--pf-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pf-line);
+  text-underline-offset: .22em;
+}
+#portfolio .contribution-entry a:hover { text-decoration: underline; }
+#portfolio .contribution-entry li span { font-size: .95rem; }
+#portfolio .work-subtitle { font-size: 1rem; color: var(--pf-muted); }
+#portfolio .work-summary { margin: 1rem 0 .45rem; max-width: 58em; font-size: 1.05rem; }
+#portfolio .work-tech { max-width: 62em; font-size: .95rem; color: var(--pf-muted); }
+#portfolio .work-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin: 1.25rem 0;
+}
+#portfolio .work-gallery figure { min-width: 0; margin: 0; }
+#portfolio .work-image {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1.95;
+  overflow: hidden;
+  background: var(--pf-soft);
+  border: 1px solid var(--pf-line);
+  border-radius: .5rem;
+  cursor: zoom-in;
+}
+#portfolio .work-image img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; }
+#portfolio .work-gallery figcaption { margin-top: .65rem; font-size: .9rem; line-height: 1.65; text-align: left; color: var(--pf-muted); }
+#portfolio .work-gallery figcaption strong { display: block; margin-bottom: .15rem; color: var(--font-color); font-size: 1rem; }
+@media (max-width: 760px) {
+  #portfolio .contribution-entry, #portfolio .work-gallery { grid-template-columns: minmax(0, 1fr); }
+  #portfolio .contribution-entry { gap: .55rem; }
+  #portfolio .work-subtitle { display: block; margin-top: .2rem; }
+}

@@ -722,7 +722,7 @@
       <link href="/about/index.html"/>
       <url>/about/index.html</url>
       
-        <content type="html"><![CDATA[<p>潘彦茜，电子科技大学光学工程硕士在读，2028 届。参与 PyTorch 与 SIMD 数值库开发，独立开发 Pi Zaya、Pi Research 和 Pi Translator。<a href="#open-source">开源贡献</a>、<a href="#projects">个人项目</a>与<a href="/downloads/yanxi-pan-resume.pdf">公开简历</a>。</p>]]></content>
+        <content type="html"><![CDATA[<p>潘彦茜，电子科技大学光学工程硕士在读。PyTorch、Google Highway、NumPy x86-simd-sort 与 xsimd 贡献者，独立开发论文检索、引用核验和双语阅读工具。<a href="#open-source">开源贡献</a>、<a href="#projects">个人项目</a>与<a href="/downloads/yanxi-pan-resume.pdf">公开简历</a>。</p>]]></content>
       
     </entry>
     
