@@ -209,3 +209,9 @@
 @media (pointer: coarse) {
   #portfolio .portfolio-language a { min-height: 44px; }
 }
+
+/* Let tall citation cards use the available width on a phone. */
+@media (max-width: 760px) {
+  #portfolio .work-image { aspect-ratio: auto; }
+  #portfolio .work-image img { height: auto; max-height: 23rem; }
+}
