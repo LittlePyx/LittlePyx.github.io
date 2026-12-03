@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Yanxi Pan &#xB7; Open-source contributions and projects | Little P&#x2019;s Cat House</title><meta name="author" content="LittlePyx"><meta name="copyright" content="LittlePyx"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Open-source contributions by Yanxi Pan to PyTorch and SIMD libraries, independent research software, and selected publications and patents.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yanxi Pan &#xB7; Open-source contributions and projects">
+<meta property="og:url" content="https://littlepyx.github.io/about/en/index.html">
+<meta property="og:site_name" content="Little P&#x2019;s Cat House">
+<meta property="og:description" content="Open-source contributions by Yanxi Pan to PyTorch and SIMD libraries, independent research software, and selected publications and patents.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://littlepyx.github.io/img/kamuyi.jpg">
+<meta property="article:published_time" content="2026-12-03T15:42:57.339Z">
+<meta property="article:modified_time" content="2026-12-03T15:42:57.339Z">
+<meta property="article:author" content="LittlePyx">
+<meta property="article:tag" content="Blog, technology, notes">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://littlepyx.github.io/img/kamuyi.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://littlepyx.github.io/about/en/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+
+
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+
+
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+
+
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":2,"unescape":true,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}
+if (GLOBAL_CONFIG.localSearch) GLOBAL_CONFIG.localSearch.languages = {"hits_empty":"No results for ${query}","hits_stats":"Results: ${hits}"};</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Yanxi Pan · Open-source contributions and projects',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'portfolio'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/projects.css"><link rel="stylesheet" href="/vendor/katex/katex.min.css"><link rel="stylesheet" href="/css/happy-llm.css"><link rel="alternate" hreflang="zh-CN" href="https://littlepyx.github.io/about/"><link rel="alternate" hreflang="en" href="https://littlepyx.github.io/about/en/"><link rel="stylesheet" href="/css/portfolio.css"><link rel="stylesheet" href="/css/project-viewer.css"><script src="/js/project-viewer.js" defer></script><meta name="generator" content="Hexo 5.4.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/kamuyi.jpg" onerror="this.onerror=null;this.src=&apos;/img/friend_404.gif&apos;" alt="avatar" loading="lazy"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Posts</div><div class="length-num">22</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">43</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group" tabindex="0"><i class="fa-fw fas fa-cubes"></i><span> Projects</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/projects/pi-research/"><i class="fa-fw fas fa-compass"></i><span> Pi Research</span></a></li><li><a class="site-page child" href="/projects/pi-zaya/"><i class="fa-fw fas fa-book-open"></i><span> Pi_zaya</span></a></li><li><a class="site-page child" href="/projects/pi-translator/"><i class="fa-fw fas fa-language"></i><span> Pi Translator</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/algorithm/"><i class="fa-fw fas fa-code"></i><span> Algorithm notes</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Little P&#x2019;s Cat House</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group" tabindex="0"><i class="fa-fw fas fa-cubes"></i><span> Projects</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/projects/pi-research/"><i class="fa-fw fas fa-compass"></i><span> Pi Research</span></a></li><li><a class="site-page child" href="/projects/pi-zaya/"><i class="fa-fw fas fa-book-open"></i><span> Pi_zaya</span></a></li><li><a class="site-page child" href="/projects/pi-translator/"><i class="fa-fw fas fa-language"></i><span> Pi Translator</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/algorithm/"><i class="fa-fw fas fa-code"></i><span> Algorithm notes</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">Yanxi Pan &#xB7; Open-source contributions and projects</h1></header><main class="layout hide-aside" id="content-inner"><div class="nc" id="portfolio" data-portfolio-lang="en"><section class="hero" id="intro"><div class="hero-profile"><div class="profile-topline"><div class="eyebrow">Systems software and numerical computing</div><nav class="portfolio-language" aria-label="Portfolio language"><a href="/about/" lang="zh-CN" hreflang="zh-CN">&#x4E2D;&#x6587;</a><a href="/about/en/" lang="en" hreflang="en" aria-current="page">English</a></nav></div><h1>Yanxi Pan<span lang="zh-CN">&#x6F58;&#x5F66;&#x831C;</span></h1><p class="identity">M.S. candidate in Optical Engineering, University of Electronic Science and Technology of China &#xB7; Class of 2028</p><p class="intro">Yanxi Pan contributes to PyTorch, Google Highway, NumPy&#x2019;s x86-simd-sort, and xsimd, with a focus on compilers and SIMD numerical libraries. Independent projects help researchers discover papers, check citations, and read across languages.</p><div class="hero-bottom"><a class="button primary" href="#open-source">Open-source contributions</a><a class="button" href="#projects">Explore projects</a><a class="button" href="/downloads/yanxi-pan-resume.pdf" download>Download r&#xE9;sum&#xE9; (Chinese)</a></div></div><aside class="hero-facts" aria-label="Internships and contact"><span class="eyebrow">Internship interests</span><p>Systems software, numerical computing, and AI applications</p><span class="hero-location">Class of 2028 &#xB7; Open to relocation</span><div class="hero-contact"><a href="mailto:202521210124@std.uestc.edu.cn">202521210124@std.uestc.edu.cn</a><a href="https://github.com/LittlePyx" target="_blank" rel="noopener noreferrer">GitHub / LittlePyx &#x2197;</a></div></aside></section><nav class="portfolio-nav" aria-label="Portfolio sections"><a href="#open-source">Open source</a><a href="#zaya">Pi Zaya</a><a href="#research">Pi Research</a><a href="#translator">Pi Translator</a><a href="#research-work">Research experience</a><a href="#publications">Publications &amp; patents</a><a href="#contact">R&#xE9;sum&#xE9; &amp; contact</a></nav><section class="section" id="open-source"><h2>Open source</h2><div class="contribution-ledger"><article class="contribution-entry"><header><h3><a target="_blank" rel="noopener" href="https://github.com/pytorch/pytorch">PyTorch</a></h3><small>105,932 Stars</small></header><ul><li><a target="_blank" rel="noopener" href="https://github.com/pytorch/pytorch/commit/62280d37c702b9f201a34209c67a0ad35a605798">Circular imports in AOT and Dynamo</a><span>Deferred dependency loading to fix a compilation failure triggered by a particular import order.</span></li><li><a target="_blank" rel="noopener" href="https://github.com/pytorch/pytorch/commit/06365afc4fb969daa469facafd2dccc09c914dc2">Deep-copying OrderedDict</a><span>Enabled Dynamo to trace the key&#x2013;value iterator that OrderedDict creates during a deep copy.</span></li><li><a target="_blank" rel="noopener" href="https://github.com/pytorch/pytorch/commit/60a770bf6fe42e287b72654522cc76303cb80728">Tracing operator registrations to source</a><span>Read the source location directly from the call stack so that registering a fake kernel no longer loads unrelated modules.</span></li></ul></article><article class="contribution-entry"><header><h3><a target="_blank" rel="noopener" href="https://github.com/google/highway">Google Highway</a></h3><small>6,010 Stars &#xB7; Tied for 36th of 148 contributors</small></header><ul><li><a target="_blank" rel="noopener" href="https://github.com/google/highway/pull/3569">RVV and SVE table lookups</a><span>Fixed incorrect Lookup16 reads on partial-width vectors and verified the fix across vector lengths in QEMU.</span></li><li><a target="_blank" rel="noopener" href="https://github.com/google/highway/pull/3548">Dispatch with multiple template parameters</a><span>Extended the dynamic dispatch macros to select target-specific implementations for functions with multiple template parameters.</span></li><li><a target="_blank" rel="noopener" href="https://github.com/google/highway/pull/3543">Partitioning arrays with two distinct values</a><span>Fixed a VQSort partitioning bug that overwrote negative zeros, preserving the counts of both positive and negative zero.</span></li><li><a target="_blank" rel="noopener" href="https://github.com/google/highway/pull/3544">Sorting short arrays</a><span>Corrected compare-and-swap operations in the sorting network to preserve the signs of zeros.</span></li></ul></article><article class="contribution-entry"><header><h3><a target="_blank" rel="noopener" href="https://github.com/numpy/x86-simd-sort">NumPy &#xB7; x86-simd-sort</a></h3><small>1,035 Stars &#xB7; 6th of 20 contributors</small></header><ul><li><a target="_blank" rel="noopener" href="https://github.com/numpy/x86-simd-sort/pull/244">Preserving the sign of floating-point zero</a><span>Corrected how the sorting network handles equal values and added regression tests for ascending and descending order.</span></li></ul></article><article class="contribution-entry"><header><h3><a target="_blank" rel="noopener" href="https://github.com/xtensor-stack/xsimd">xsimd</a></h3><small>2,782 Stars</small></header><ul><li><a target="_blank" rel="noopener" href="https://github.com/xtensor-stack/xsimd/pull/1457">Gathering 64-bit integers with 32-bit indices</a><span>Extended the gather interface to load 64-bit elements using a vector of narrower indices.</span></li></ul></article><article class="contribution-entry"><header><h3><a target="_blank" rel="noopener" href="https://hub.xerj.org/contributors/LittlePyx">XERJ Corpus Hub</a></h3><small>23,530 Stars in the main XERJ repository</small></header><ul><li><a target="_blank" rel="noopener" href="https://github.com/LittlePyx/Pi_zaya/commit/3b1a43e485bab3c73b4dd3dd8b5fddff3d3955cc">Noise2Noise case study</a><span>XERJ featured Pi Zaya&#x2019;s implementation as a public code example. It links each assumption behind Noise2Noise to the passage that supports it.</span></li></ul></article></div></section><div class="section-heading" id="projects"><h2>Independent projects</h2></div><article class="project portfolio-work" id="zaya"><header class="project-heading"><div><h2>Pi Zaya</h2><span class="work-subtitle">Local PDF question answering and citation checking</span></div><span class="status">102 GitHub Stars</span></header><p class="work-summary">Pi Zaya lets readers compare experimental results across papers in a local PDF library and follow a citation from an answer back to the original passage.</p><p class="work-tech">FastAPI serves the question-answering API, BM25 retrieves relevant passages, and SQLite stores the library. The React reader opens each source at the cited page and paragraph.</p><div class="work-gallery"><figure><a class="work-image" href="/img/projects/about-202612/zaya-answer.webp" data-project-viewer target="_blank" rel="noopener" aria-label="View full resolution: Comparing findings across papers"><img src="/img/projects/about-202612/zaya-answer-detail.webp" width="1200" height="492" alt="Comparing findings across papers" loading="lazy" decoding="async"></a><figcaption><strong>Comparing findings across papers</strong><span>The answer separates reconstruction quality from sampling rate, with a citation beside each finding.</span></figcaption></figure><figure><a class="work-image" href="/img/projects/about-202612/zaya-citation.webp" data-project-viewer target="_blank" rel="noopener" aria-label="View full resolution: Checking a citation"><img src="/img/projects/about-202612/zaya-citation-detail.webp" width="927" height="565" alt="Checking a citation" loading="lazy" decoding="async"></a><figcaption><strong>Checking a citation</strong><span>The citation card identifies the paper and section and displays the original sentence supporting the answer.</span></figcaption></figure></div><div class="links"><a class="button" href="https://github.com/LittlePyx/Pi_zaya/releases" target="_blank" rel="noopener noreferrer">Download for Windows &#x2197;</a><a class="button" href="https://github.com/LittlePyx/Pi_zaya" target="_blank" rel="noopener noreferrer">GitHub &#x2197;</a><a class="button" href="/projects/pi-zaya/">Project details (Chinese) &#x2192;</a><a class="button" href="https://hub.xerj.org/contributors/LittlePyx" target="_blank" rel="noopener noreferrer">XERJ listing &#x2197;</a></div></article><article class="project portfolio-work" id="research"><header class="project-heading"><div><h2>Pi Research</h2><span class="work-subtitle">Following new papers by research question</span></div><span class="status">Live demo</span></header><p class="work-summary">Pi Research tracks new papers on a research topic. Its daily brief draws on the reader&#x2019;s library and feedback, and its reading paths pair papers that approach the same question.</p><p class="work-tech">Cloudflare Workers retrieves and deduplicates papers from sources including arXiv and OpenAlex. D1 stores workspaces and reading feedback, and the reading interface uses TypeScript and React.</p><div class="work-gallery"><figure><a class="work-image" href="/img/projects/about-202612/research-digest.webp" data-project-viewer target="_blank" rel="noopener" aria-label="View full resolution: A daily brief on quantum experiments"><img src="/img/projects/about-202612/research-digest-detail.webp" width="1200" height="661" alt="A daily brief on quantum experiments" loading="lazy" decoding="async"></a><figcaption><strong>A daily brief on quantum experiments</strong><span>This issue features a quantum-memory experiment. The recommendation, key findings, and original setup diagram help readers decide whether to read the paper in full.</span></figcaption></figure><figure><a class="work-image" href="/img/projects/about-202612/research-route.webp" data-project-viewer target="_blank" rel="noopener" aria-label="View full resolution: Reading two papers together"><img src="/img/projects/about-202612/research-route-detail.webp" width="1200" height="532" alt="Reading two papers together" loading="lazy" decoding="async"></a><figcaption><strong>Reading two papers together</strong><span>The reading path on KLS and stochastic localization gives separate prompts for the starting paper and its companion, so readers can compare their approaches.</span></figcaption></figure></div><div class="links"><a class="button" href="https://pi-research-agent.qiudao-pika.chatgpt.site/demo" target="_blank" rel="noopener noreferrer">Live demo &#x2197;</a><a class="button" href="https://github.com/LittlePyx/pi-research" target="_blank" rel="noopener noreferrer">GitHub &#x2197;</a><a class="button" href="/projects/pi-research/">Project details (Chinese) &#x2192;</a></div></article><article class="project portfolio-work" id="translator"><header class="project-heading"><div><h2>Pi Translator</h2><span class="work-subtitle">Bilingual reading on the web, in PDFs, and in Overleaf</span></div><span class="status">Edge Add-ons &#xB7; 55 users</span></header><p class="work-summary">Pi Translator translates selected text inside a reader or editor while preserving equations, LaTeX commands, and citations. Readers can also jump to occurrences of a term in a PDF.</p><p class="work-tech">The extension uses TypeScript, WXT, and Manifest V3. A content script reads the selection, a background process calls the configured translation service, and PDF.js handles reading and navigation.</p><div class="work-gallery"><figure><a class="work-image" href="/img/projects/about-202612/translator-selection.webp" data-project-viewer target="_blank" rel="noopener" aria-label="View full resolution: Translating a selection in the editor"><img src="/img/projects/about-202612/translator-selection-detail.webp" width="1200" height="612" alt="Translating a selection in the editor" loading="lazy" decoding="async"></a><figcaption><strong>Translating a selection in the editor</strong><span>A translation appears below the selected English sentence while the surrounding LaTeX commands stay visible.</span></figcaption></figure><figure><a class="work-image" href="/img/projects/about-202612/translator-search.webp" data-project-viewer target="_blank" rel="noopener" aria-label="View full resolution: Finding a term in a PDF"><img src="/img/projects/about-202612/translator-search-detail.webp" width="1200" height="516" alt="Finding a term in a PDF" loading="lazy" decoding="async"></a><figcaption><strong>Finding a term in a PDF</strong><span>A search for &#x201C;Poisson&#x201D; lists matching passages by page. Selecting a result opens the passage in context.</span></figcaption></figure></div><div class="links"><a class="button" href="https://microsoftedge.microsoft.com/addons/detail/pi-translator/edfkcddhenkhdkedhnmcebmmfacabcjf?hl=zh-CN" target="_blank" rel="noopener noreferrer">Edge Add-ons &#x2197;</a><a class="button" href="https://github.com/LittlePyx/Pi-translator" target="_blank" rel="noopener noreferrer">GitHub &#x2197;</a><a class="button" href="/projects/pi-translator/">Project details (Chinese) &#x2192;</a></div></article><section class="research section" id="research-work"><div class="eyebrow">RESEARCH EXPERIENCE</div><h2>Research experience</h2><p class="section-intro">Computational imaging systems, measurement design, and image reconstruction.</p><div class="research-layout"><figure class="research-platform"><a class="image-link" href="/img/research/experimental-platform-retouched.png" data-project-viewer target="_blank" rel="noopener" aria-label="Enlarge the experimental setup photo"><img src="/img/research/experimental-platform-retouched.png" alt="Optical components, fibers, and measurement equipment on the optical table" loading="lazy" decoding="async"></a><figcaption>Experimental setup &#xB7; Photo lightly retouched with AI &#xB7;<a href="/img/research/experimental-platform-original.jpg" data-project-viewer target="_blank" rel="noopener"> View original photo</a></figcaption></figure><div class="research-grid"><article><span class="status">Sep 2025 &#x2013; Aug 2026 &#xB7; Project accepted</span><h3>Quantum-enhanced machine vision</h3><p>Led experimental systems and algorithms for a Tianfu Jiangxi Laboratory project. The work covered building the optical setup, running experiments, implementing real-time imaging, and coordinating third-party testing.</p></article><article><span class="status">Single-pixel imaging &#xB7; Ongoing research</span><h3>Measurement budgets and reconstruction quality</h3><p>Studies prefix-based pilot sensing, adaptive measurements in regions of interest, and residual reconstruction. Offline reconstruction has been validated on simulated data and measurements from a custom system. Closed-loop adaptive acquisition is still in development.</p></article><article><span class="status">Sep 2023 &#x2013; Jun 2025 &#xB7; Undergraduate research</span><h3>Vortex-beam recognition and optical communications with deep learning</h3><p>Used coaxial interference to convert beam phase into intensity patterns, built a simulated dataset, and trained a deep residual network to recognize and decode the beams.</p><p>Designed a multi-ring beam encoding scheme and selected codewords using VGG16 features, cosine similarity, and spectral clustering. Simulations tested communication and error correction under turbulent propagation.</p><p>First author of an Optics Express paper and first-named inventor on two patent applications.</p></article></div></div></section><section class="section" id="publications"><div class="eyebrow">PUBLICATIONS &amp; PATENTS</div><h2>Publications &amp; patents</h2><div class="publication with-document"><span class="status published">Published &#xB7; First author</span><div><h3>High-dimensional signal encoding and decoding method based on multi-ring perfect vortex beam</h3><p>Optics Express 32(17), 30800&#x2013;30812 &#xB7; 2024</p><p>CAS journal ranking (2024): Q2, Top journal &#xB7; 17 Crossref citations</p><p>Developed the approach, ran numerical simulations, built the dataset, designed the learning and communication methods, and wrote the manuscript.</p></div><a class="text-link" href="https://doi.org/10.1364/OE.530961" target="_blank" rel="noopener noreferrer">Read paper &#x2197;</a><figure class="document-card paper"><a class="document-preview" href="/img/documents/oe-first-page.png" data-project-viewer target="_blank" rel="noopener" aria-label="Enlarge: First page of the paper"><img src="/img/documents/oe-first-page.png" alt="First page of the paper" loading="lazy" decoding="async"><span class="document-zoom">Enlarge &#x2197;</span></a><figcaption><strong>First page of the paper</strong><span>Optics Express &#xB7; 2024</span></figcaption></figure></div><div class="publication"><span class="status">Submitted &#xB7; First author</span><div><h3>Scene-adaptive sensing for enhanced detail recovery in single-pixel imaging</h3><p>Optica &#xB7; Submitted, manuscript not public</p></div></div><div class="publication"><span class="status">Submitted &#xB7; First author</span><div><h3>ROI-Aware Finite-Count L-Optimal Measurement Design</h3><p>IEEE Transactions on Signal Processing &#xB7; Submitted, manuscript not public</p></div></div><div class="patents"><h3>Invention patents</h3><p>Five applications, including two as first-named inventor and three as second-named inventor.</p><div class="patent-grid"><article class="patent-entry"><div class="patent-description"><span class="status">Application published</span><h4>System for recognizing perfect vortex beams using deep learning and interferometry</h4><p class="patent-meta">First-named inventor &#xB7; Published Jul 30, 2024</p><p class="patent-number">Publication no. CN118408633A</p><p class="patent-contribution">Used coaxial interference with a Gaussian beam to turn phase features into petal-shaped intensity patterns. Built an image dataset and trained a deep residual network to identify beam modes.</p></div><figure class="document-card paper"><a class="document-preview" href="/img/documents/vortex-recognition-publication.png" data-project-viewer target="_blank" rel="noopener" aria-label="Enlarge: Notice of application publication"><img src="/img/documents/vortex-recognition-publication.png" alt="Notice of application publication" loading="lazy" decoding="async"><span class="document-zoom">Enlarge &#x2197;</span></a><figcaption><strong>Notice of application publication</strong><span>Jul 30, 2024 &#xB7; Contact details redacted</span></figcaption></figure></article><article class="patent-entry"><div class="patent-description"><span class="status">Application published</span><h4>High-dimensional encoding and decoding method and system using superimposed perfect vortex beams</h4><p class="patent-meta">First-named inventor &#xB7; Published Aug 9, 2024</p><p class="patent-number">Publication no. CN118473524A</p><p class="patent-contribution">Designed a multi-ring beam code and selected codewords using VGG16 features, cosine similarity, and spectral clustering. Used interference patterns and a residual network to test recognition, decoding, and error correction.</p></div><figure class="document-card paper"><a class="document-preview" href="/img/documents/vortex-coding-publication.png" data-project-viewer target="_blank" rel="noopener" aria-label="Enlarge: Notice of application publication"><img src="/img/documents/vortex-coding-publication.png" alt="Notice of application publication" loading="lazy" decoding="async"><span class="document-zoom">Enlarge &#x2197;</span></a><figcaption><strong>Notice of application publication</strong><span>Aug 9, 2024 &#xB7; Contact details redacted</span></figcaption></figure></article><article class="patent-entry"><div class="patent-description"><span class="status granted">Granted &#xB7; Grant announced Sep 18, 2026</span><h4>Single-pixel imaging method, apparatus, equipment, and storage medium</h4><p class="patent-meta">Second-named inventor &#xB7; Published Aug 18, 2026</p><p class="patent-number">Grant publication no. CN122597234B</p><p class="patent-contribution">Designed and validated a pilot-sensing algorithm that derives sampling and reconstruction weights from initial measurements, then uses them to adjust subsequent encoding and spatial regularization.</p></div><figure class="document-card paper"><a class="document-preview" href="/img/documents/spi-certificate.png" data-project-viewer target="_blank" rel="noopener" aria-label="Enlarge: Invention patent certificate"><img src="/img/documents/spi-certificate.png" alt="Invention patent certificate" loading="lazy" decoding="async"><span class="document-zoom">Enlarge &#x2197;</span></a><figcaption><strong>Invention patent certificate</strong><span>Sep 18, 2026 &#xB7; Address redacted</span></figcaption></figure></article><article class="patent-entry"><div class="patent-description"><span class="status">Application published</span><h4>Single-pixel imaging method, apparatus, and equipment using a physics-driven neural network</h4><p class="patent-meta">Second-named inventor &#xB7; Published Sep 8, 2026</p><p class="patent-number">Publication no. CN122714592A</p><p class="patent-contribution">Built a physical measurement model and jointly optimized the coding matrix and an unrolled reconstruction network under binary coding constraints. Implemented complementary patterns, differential measurements, and image reconstruction.</p></div><figure class="document-card paper"><a class="document-preview" href="/img/documents/physics-acceptance.png" data-project-viewer target="_blank" rel="noopener" aria-label="Enlarge: Notice of application acceptance"><img src="/img/documents/physics-acceptance.png" alt="Notice of application acceptance" loading="lazy" decoding="async"><span class="document-zoom">Enlarge &#x2197;</span></a><figcaption><strong>Notice of application acceptance</strong><span>Apr 30, 2026 &#xB7; Contact details redacted</span></figcaption></figure></article><article class="patent-entry"><div class="patent-description"><span class="status">Passed preliminary examination</span><h4>Adaptive single-pixel imaging method, system, apparatus, medium, and equipment</h4><p class="patent-meta">Second-named inventor &#xB7; Filed Aug 18, 2026</p><p class="patent-number">Application no. 202611252299.9</p><p class="patent-contribution">Designed the adaptive single-pixel imaging method, implemented the algorithm, and validated it experimentally.</p></div><figure class="document-card paper"><a class="document-preview" href="/img/documents/adaptive-acceptance.png" data-project-viewer target="_blank" rel="noopener" aria-label="Enlarge: Notice of application acceptance"><img src="/img/documents/adaptive-acceptance.png" alt="Notice of application acceptance" loading="lazy" decoding="async"><span class="document-zoom">Enlarge &#x2197;</span></a><figcaption><strong>Notice of application acceptance</strong><span>Aug 18, 2026 &#xB7; Contact details redacted</span></figcaption></figure></article></div><small>Patent status updated October 2026</small></div></section><section class="section contact" id="contact"><div class="eyebrow">LET&#x2019;S CONNECT</div><h2>R&#xE9;sum&#xE9; &amp; contact</h2><p>Open to internships in systems software, numerical computing, and AI application development. Location is flexible.</p><div class="links"><a class="button primary" href="/downloads/yanxi-pan-resume.pdf" download>Download r&#xE9;sum&#xE9; (Chinese PDF) &#x2193;</a><a class="button" href="mailto:202521210124@std.uestc.edu.cn">Email &#x2197;</a><a class="button" href="https://github.com/LittlePyx" target="_blank" rel="noopener noreferrer">GitHub &#x2197;</a></div><a class="email" href="mailto:202521210124@std.uestc.edu.cn">202521210124@std.uestc.edu.cn</a></section></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&#xA9;2025 - 2026 By LittlePyx</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 5.4.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.4.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"><script>(() => {
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'neutral'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = `%%{init:{ 'theme':'${theme}'}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/mermaid-polish.js" defer></script><script src="/js/article-experience.js" defer></script><script src="/js/happy-llm.js" defer></script><script id="canvas_nest" defer="defer" color="0, 122, 204" opacity="0.6" zindex="-1" count="60" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-nest.min.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading&#x2026;</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search posts and algorithm notes&#x2026;" type="text"></div></div><hr><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

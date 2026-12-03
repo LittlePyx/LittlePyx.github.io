@@ -4,9 +4,40 @@
   window.projectImageViewerReady = true;
   const dialog = document.createElement('dialog');
   if (typeof dialog.showModal !== 'function') return;
+  const labels = document.documentElement.lang === 'en' ? {
+    viewer: 'Image viewer',
+    preview: 'Image',
+    out: 'Zoom out',
+    zoomIn: 'Zoom in',
+    fit: 'Fit to width',
+    actual: 'Actual size',
+    original: 'Open original ↗',
+    closeLabel: 'Close image viewer',
+    close: 'Close ×',
+    hint: 'Scroll to pan. Zoom with the buttons, Ctrl + scroll, or a two-finger pinch. Press Esc to close.',
+    scroll: 'Image, scroll to pan',
+    loading: 'Loading image…',
+    fallback: 'Project image',
+    failed: 'Image could not load. Select “Open original” to try again.',
+  } : {
+    viewer: '项目展示图查看器',
+    preview: '展示图',
+    out: '缩小',
+    zoomIn: '放大',
+    fit: '适应宽度',
+    actual: '原始大小',
+    original: '打开原图 ↗',
+    closeLabel: '关闭展示图',
+    close: '关闭 ×',
+    hint: '滚动查看长图 · 按钮缩放 / Ctrl＋滚轮 · 手机双指缩放、单指滚动 · Esc 关闭',
+    scroll: '展示图，可上下左右滚动',
+    loading: '正在载入展示图…',
+    fallback: '项目展示图',
+    failed: '图片加载失败，可点击“打开原图”重试。',
+  };
   dialog.className = 'pv-dialog';
-  dialog.setAttribute('aria-label', '项目展示图查看器');
-  dialog.innerHTML = `<div class="pv-toolbar"><span class="pv-title">展示图</span><button type="button" data-pv="out" aria-label="缩小">−</button><output class="pv-zoom" aria-live="polite">100%</output><button type="button" data-pv="in" aria-label="放大">＋</button><button type="button" data-pv="fit">适应宽度</button><button type="button" data-pv="actual">原始大小</button><a target="_blank" rel="noopener" class="pv-original">打开原图 ↗</a><button type="button" data-pv="close" aria-label="关闭展示图">关闭 ×</button></div><p class="pv-hint">滚动查看长图 · 按钮缩放 / Ctrl＋滚轮 · 手机双指缩放、单指滚动 · Esc 关闭</p><div class="pv-scroll" tabindex="0" aria-label="展示图，可上下左右滚动"><img class="pv-image" alt="" draggable="false"></div>`;
+  dialog.setAttribute('aria-label', labels.viewer);
+  dialog.innerHTML = `<div class="pv-toolbar"><span class="pv-title">${labels.preview}</span><button type="button" data-pv="out" aria-label="${labels.out}">−</button><output class="pv-zoom" aria-live="polite">100%</output><button type="button" data-pv="in" aria-label="${labels.zoomIn}">＋</button><button type="button" data-pv="fit">${labels.fit}</button><button type="button" data-pv="actual">${labels.actual}</button><a target="_blank" rel="noopener" class="pv-original">${labels.original}</a><button type="button" data-pv="close" aria-label="${labels.closeLabel}">${labels.close}</button></div><p class="pv-hint">${labels.hint}</p><div class="pv-scroll" tabindex="0" aria-label="${labels.scroll}"><img class="pv-image" alt="" draggable="false"></div>`;
   document.body.append(dialog);
   const viewport = dialog.querySelector('.pv-scroll');
   const img = dialog.querySelector('img');
@@ -35,12 +66,12 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault(); event.stopImmediatePropagation();
     opener = link; ready = false; pinch = null;
-    hint.textContent = '正在载入展示图…';
+    hint.textContent = labels.loading;
     img.hidden = true;
     dialog.querySelectorAll('button:not([data-pv="close"])').forEach(b => b.disabled = true);
     dialog.querySelector('.pv-original').href = link.href;
-    dialog.querySelector('.pv-title').textContent = link.querySelector('img')?.alt || '项目展示图';
-    img.alt = link.querySelector('img')?.alt || '项目展示图';
+    dialog.querySelector('.pv-title').textContent = link.querySelector('img')?.alt || labels.fallback;
+    img.alt = link.querySelector('img')?.alt || labels.fallback;
     oldOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
@@ -50,7 +81,7 @@
       dialog.querySelectorAll('button').forEach(b => b.disabled = false);
       hint.textContent = defaultHint; fitWidth(); viewport.focus();
     };
-    img.onerror = () => { hint.textContent = '图片加载失败，可点击“打开原图”重试。'; };
+    img.onerror = () => { hint.textContent = labels.failed; };
     img.src = link.href;
   }, true);
   dialog.addEventListener('click', event => {
