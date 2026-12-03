@@ -215,3 +215,10 @@
   #portfolio .work-image { aspect-ratio: auto; }
   #portfolio .work-image img { height: auto; max-height: 23rem; }
 }
+
+#portfolio :is(#research, #translator) .work-gallery {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+#portfolio :is(#research, #translator) .work-image { aspect-ratio: auto; }
+#portfolio :is(#research, #translator) .work-image img { height: auto; max-height: none; }
