@@ -216,31 +216,13 @@
   #portfolio .work-image img { height: auto; max-height: 23rem; }
 }
 
-#portfolio :is(#research, #translator) .work-gallery {
+#portfolio :is(#research, #zaya, #translator) .work-gallery {
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
-#portfolio :is(#research, #translator) .work-image { aspect-ratio: auto; }
-#portfolio :is(#research, #translator) .work-image img { height: auto; max-height: none; }
+#portfolio :is(#research, #zaya, #translator) .work-image { aspect-ratio: auto; }
+#portfolio :is(#research, #zaya, #translator) .work-image img { height: auto; max-height: none; }
 
-/* Pair the answer with the source table, followed by the research workspace. */
-#portfolio #zaya .work-gallery { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
-#portfolio #zaya .work-gallery:not(.evidence-gallery) figure:last-child { grid-column: 1 / -1; }
-#portfolio #zaya .work-image { aspect-ratio: auto; }
-#portfolio #zaya .work-image img { height: auto; max-height: none; }
-#portfolio #zaya .work-gallery:not(.evidence-gallery) figure:first-child .work-image { max-width: 390px; }
-@media (max-width: 760px) {
-  #portfolio #zaya .work-gallery { grid-template-columns: minmax(0, 1fr); }
-}
-
-#portfolio #zaya .evidence-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-#portfolio #zaya .evidence-gallery figure { grid-column: auto; }
-#portfolio #zaya .evidence-gallery .work-image { width: 100%; max-width: 440px; box-sizing: border-box; }
-#portfolio #zaya .evidence-gallery figure:nth-child(2) .work-image { max-width: 456px; }
-#portfolio #zaya .evidence-gallery .work-image img { width: 100%; height: auto; }
 #portfolio #zaya .source-credit { margin-top: .35rem; font-size: .82rem; }
 #portfolio #zaya .project-examples { margin-block: 1rem; }
 #portfolio #zaya .project-examples > summary { cursor: pointer; color: var(--pf-accent); }
-@media (max-width: 760px) {
-  #portfolio #zaya .evidence-gallery { grid-template-columns: minmax(0, 1fr); }
-}
