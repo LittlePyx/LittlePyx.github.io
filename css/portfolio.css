@@ -222,3 +222,13 @@
 }
 #portfolio :is(#research, #translator) .work-image { aspect-ratio: auto; }
 #portfolio :is(#research, #translator) .work-image img { height: auto; max-height: none; }
+
+/* Pair the answer with the source table, followed by the research workspace. */
+#portfolio #zaya .work-gallery { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+#portfolio #zaya .work-gallery figure:last-child { grid-column: 1 / -1; }
+#portfolio #zaya .work-image { aspect-ratio: auto; }
+#portfolio #zaya .work-image img { height: auto; max-height: none; }
+#portfolio #zaya .work-gallery figure:first-child .work-image { max-width: 390px; }
+@media (max-width: 760px) {
+  #portfolio #zaya .work-gallery { grid-template-columns: minmax(0, 1fr); }
+}
